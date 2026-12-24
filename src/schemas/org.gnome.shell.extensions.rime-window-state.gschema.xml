@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<schemalist>
+  <schema id="org.gnome.shell.extensions.rime-window-state"
+          path="/org/gnome/shell/extensions/rime-window-state/">
+    <key name="memory-scope" type="s">
+      <choices>
+        <choice value="window"/>
+        <choice value="app"/>
+      </choices>
+      <default>'window'</default>
+      <summary>State memory scope</summary>
+      <description>Whether to remember ibus-rime Chinese/English state independently per window or shared per application.</description>
+    </key>
+
+    <key name="default-mode" type="s">
+      <choices>
+        <choice value="keep"/>
+        <choice value="ascii"/>
+        <choice value="chinese"/>
+      </choices>
+      <default>'keep'</default>
+      <summary>Default mode for new windows</summary>
+      <description>Initial ibus-rime mode when focusing a new window without saved state or a matching application rule.</description>
+    </key>
+
+    <key name="inherit-transient-parent" type="b">
+      <default>true</default>
+      <summary>Inherit state from transient parent window</summary>
+      <description>When enabled, dialogs and other transient windows inherit their parent window's saved Chinese/English state as their initial mode.</description>
+    </key>
+
+    <key name="focus-settle-delay-ms" type="i">
+      <range min="0" max="500"/>
+      <default>80</default>
+      <summary>Focus settle delay in milliseconds</summary>
+      <description>Fallback wait time in milliseconds after focus changes before applying saved ibus-rime state.</description>
+    </key>
+
+    <key name="app-default-rules" type="a{ss}">
+      <default>{}</default>
+      <summary>Per-application default mode rules</summary>
+      <description>Map of normalized application ID (without .desktop) or WM_CLASS to default mode ('ascii' or 'chinese').</description>
+    </key>
+
+    <key name="debug-logging" type="b">
+      <default>false</default>
+      <summary>Enable debug logging</summary>
+      <description>Emit detailed focus transition, IBus property event, and state restoration logs to the GNOME Shell journal.</description>
+    </key>
+  </schema>
+</schemalist>
