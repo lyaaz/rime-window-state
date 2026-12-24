@@ -1,0 +1,10 @@
+{
+  "uuid": "rime-window-state@ibus-rime.ext",
+  "name": "Rime Window State",
+  "description": "Remember and automatically restore ibus-rime Chinese/English (ascii_mode) state per window or application on GNOME Wayland.",
+  "shell-version": [
+    "51"
+  ],
+  "settings-schema": "org.gnome.shell.extensions.rime-window-state",
+  "version": 1
+}
