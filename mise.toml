@@ -1,0 +1,27 @@
+[tasks.compile-schemas]
+description = "Compile GSettings schemas strictly"
+run = "glib-compile-schemas --strict src/schemas"
+
+[tasks.test]
+description = "Run unit tests with GJS"
+run = "gjs -m tests/run.js"
+
+[tasks.pack]
+description = "Package the GNOME Shell extension into dist/"
+depends = ["compile-schemas"]
+run = """
+mkdir -p dist
+gnome-extensions pack src --force --out-dir dist --extra-source=rimeProperty.js --extra-source=stateController.js
+"""
+
+[tasks.install]
+description = "Install the packaged extension bundle"
+run = "gnome-extensions install --force dist/rime-window-state@ibus-rime.ext.shell-extension.zip"
+
+[tasks.uninstall]
+description = "Uninstall the extension"
+run = "gnome-extensions uninstall rime-window-state@ibus-rime.ext"
+
+[tasks.clean]
+description = "Remove build artifacts and compiled schemas"
+run = "rm -rf dist src/schemas/gschemas.compiled"
